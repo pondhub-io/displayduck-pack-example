@@ -28,36 +28,36 @@
           </strong>
         </div>
         <div class="metric">
-          <span>Widget has localhost access:</span>
-          <strong>{{ config().allowEventAccess === true ? 'true' : 'false' }}</strong>
+          <span>Widget has network access:</span>
+          <strong>{{ config['permission:network'] === true ? 'true' : 'false' }}</strong>
         </div>
         <div class="metric">
           <span>Widget can ask focus?:</span>
-          <strong>{{ config().allowFocusGrab === true ? 'true' : 'false' }}</strong>
+          <strong>{{ config.allowFocusGrab === true ? 'true' : 'false' }}</strong>
         </div>
         <div class="metric">
           <span>Widget example boolean:</span>
-          <strong>{{ config().exampleBoolean === true ? 'true' : 'false' }}</strong>
+          <strong>{{ config.exampleBoolean === true ? 'true' : 'false' }}</strong>
         </div>
         <div class="metric">
           <span>Widget example color:</span>
-          <strong><span class="color-block" style="--selected-color: {{ config().exampleColorPicker || '#ffffff' }}"></span></strong>
+          <strong><span class="color-block" style="--selected-color: {{ config.exampleColorPicker || '#ffffff' }}"></span></strong>
         </div>
         <div class="metric">
           <span>Widget example number:</span>
-          <strong>{{ config().exampleNumber ?? '--' }}</strong>
+          <strong>{{ config.exampleNumber ?? '--' }}</strong>
         </div>
         <div class="metric">
           <span>Widget example number:</span>
-          <strong>{{ config().exampleNumber ?? '--' }}</strong>
+          <strong>{{ config.exampleNumber ?? '--' }}</strong>
         </div>
         <div class="metric">
           <span>Widget dropdown value:</span>
-          <strong>{{ config().exampleDropdown ?? '--' }}</strong>
+          <strong>{{ config.exampleDropdown ?? '--' }}</strong>
         </div>
         <div class="metric">
           <span>Widget name from picker:</span>
-          <strong>{{ config().exampleWidgetPicker ?? '--' }}</strong>
+          <strong>{{ config.exampleWidgetPicker ?? '--' }}</strong>
         </div>
       </div>
     </section>
