@@ -14,7 +14,7 @@
             "platform": "all",
             "minWidth": 200,
             "minHeight": 100,
-            "permissions": ["network"],
+            "permissions": ["network", "focus"],
             "config": {
                 "exampleBoolean": {
                     "label": "Example Boolean",

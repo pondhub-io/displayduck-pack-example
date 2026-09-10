@@ -54,7 +54,7 @@ Use `npm run development` while editing to rebuild the pack automatically.
 | Example Select | `select` | `option1`<br />`option2`<br />`option3` | `option1` |
 | Example Widget Select | `widget` | installed widget names | — |
 
-The widget also displays the built-in `Network access` permission toggle and `Allow auto-focus` setting.
+The widget also displays the `Network access` and `Allow auto-focus` permission toggles -- both opt-in, shown only because this pack declares `"permissions": ["network", "focus"]` in its widget.json.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 

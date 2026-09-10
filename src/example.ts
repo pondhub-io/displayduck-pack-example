@@ -11,7 +11,6 @@ type ExampleConfig = WidgetConfigValues & {
   exampleNumber?: number;
   exampleDropdown?: string;
   exampleWidgetPicker?: unknown;
-  allowFocusGrab?: boolean;
 };
 
 export class DisplayDuckWidget extends Widget<ExampleConfig> {
