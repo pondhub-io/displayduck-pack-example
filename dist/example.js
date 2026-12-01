@@ -1,16 +1,9 @@
 const Q = () => typeof crypto < "u" && typeof crypto.randomUUID == "function" ? crypto.randomUUID() : `req-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 class Y {
+  pending = /* @__PURE__ */ new Map();
+  subscribers = /* @__PURE__ */ new Map();
   constructor() {
-    this.pending = /* @__PURE__ */ new Map(), this.subscribers = /* @__PURE__ */ new Map(), this.handleMessage = (t) => {
-      const e = t.data;
-      if (!(!e || typeof e != "object")) {
-        if (e.kind === "response") {
-          this.handleResponse(e);
-          return;
-        }
-        e.kind === "push" && this.handlePush(e);
-      }
-    }, self.addEventListener("message", this.handleMessage);
+    self.addEventListener("message", this.handleMessage);
   }
   call(t, e) {
     const s = Q(), r = { kind: "request", id: s, method: t, params: e };
@@ -28,6 +21,16 @@ class Y {
       s?.delete(e);
     };
   }
+  handleMessage = (t) => {
+    const e = t.data;
+    if (!(!e || typeof e != "object")) {
+      if (e.kind === "response") {
+        this.handleResponse(e);
+        return;
+      }
+      e.kind === "push" && this.handlePush(e);
+    }
+  };
   handleResponse(t) {
     const e = this.pending.get(t.id);
     e && (this.pending.delete(t.id), t.ok ? e.resolve(t.result) : e.reject(new Error(t.error ?? "RPC call failed.")));
@@ -308,6 +311,19 @@ class de {
   }
 }
 let ge = class {
+  dom;
+  assets;
+  network;
+  media;
+  audio;
+  metrics;
+  storage;
+  permissions;
+  app;
+  _getConfig;
+  _getPayload;
+  _onRegister;
+  _onResizeRegister;
   get config() {
     return this._getConfig();
   }
@@ -335,15 +351,15 @@ let ge = class {
 };
 const ue = (i, t) => {
   const e = Z();
-  let s = null, r = {}, l = {}, c = "", d = [], f = [], p = !1, b = !1, C = () => {
+  let s = null, r = {}, l = {}, c = "", d = [], f = [], p = !1, b = !1, _ = () => {
   };
   const w = /* @__PURE__ */ new Map();
-  let D = null;
+  let C = null;
   const O = (n, o, a) => {
     let g = w.get(n);
     g || (g = /* @__PURE__ */ new Map(), w.set(n, g));
     let u = g.get(o);
-    return u || (u = /* @__PURE__ */ new Set(), g.set(o, u), e.emit("on.register", { eventName: n, selector: o })), u.add(a), D ??= e.subscribe("dom-event", (S) => {
+    return u || (u = /* @__PURE__ */ new Set(), g.set(o, u), e.emit("on.register", { eventName: n, selector: o })), u.add(a), C ??= e.subscribe("dom-event", (S) => {
       const m = S, y = w.get(m.eventName)?.get(m.selector);
       if (y)
         for (const X of [...y])
@@ -374,7 +390,7 @@ const ue = (i, t) => {
     set: (n, o) => e.call("storage.set", { key: n, value: o }),
     remove: (n) => e.call("storage.remove", { key: n })
   }, x = /* @__PURE__ */ new Map();
-  let M = null;
+  let D = null;
   const j = {
     playHls: (n) => e.call("media.playHls", { url: n }),
     stop: () => e.call("media.stop"),
@@ -382,7 +398,7 @@ const ue = (i, t) => {
     setMuted: (n) => e.call("media.setMuted", { muted: n }),
     on: (n, o) => {
       let a = x.get(n);
-      return a || (a = /* @__PURE__ */ new Set(), x.set(n, a)), a.add(o), M ??= e.subscribe("media-event", (g) => {
+      return a || (a = /* @__PURE__ */ new Set(), x.set(n, a)), a.add(o), D ??= e.subscribe("media-event", (g) => {
         const { eventName: u, detail: S } = g, m = x.get(u);
         if (m)
           for (const y of [...m])
@@ -396,9 +412,9 @@ const ue = (i, t) => {
     setVolume: (n, o, a) => e.call("audio.setVolume", { vendor: n, deviceId: o, volumePercent: a }),
     setMuted: (n, o, a) => e.call("audio.setMuted", { vendor: n, deviceId: o, muted: a })
   };
-  let _ = null, h = null;
+  let M = null, h = null;
   const V = {
-    subscribe: (n, o) => (h = o, _ ??= e.subscribe("metrics-update", (a) => {
+    subscribe: (n, o) => (h = o, M ??= e.subscribe("metrics-update", (a) => {
       h?.(a);
     }), e.call("metrics.subscribe", { intervalMs: n }), () => {
       h = null, e.call("metrics.unsubscribe").catch(() => {
@@ -445,12 +461,12 @@ const ue = (i, t) => {
       getPayload: () => r,
       onRegister: O,
       onResizeRegister: q
-    }), C = ae(s, J), s.onInit?.(), k();
+    }), _ = ae(s, J), s.onInit?.(), k();
   }), e.subscribe("payload-update", (n) => {
     const o = n;
     r = o.payload ?? {}, l = o.config ?? {}, s?.onUpdate?.(r), k();
   }), e.subscribe("destroy", () => {
-    b = !0, p = !1, C(), D?.(), z?.(), M?.(), _?.(), h && (h = null, e.call("metrics.unsubscribe").catch(() => {
+    b = !0, p = !1, _(), C?.(), z?.(), D?.(), M?.(), h && (h = null, e.call("metrics.unsubscribe").catch(() => {
     })), s?.onDestroy?.();
   }), e.emit("ready");
 };
